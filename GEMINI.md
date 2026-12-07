@@ -19,6 +19,7 @@
 - **Database:** Read `~/.gemini/workspace/rules/database-sql.md` for `.sql`, ORM schemas, or migrations.
 - **DevOps & Observability:** Read `~/.gemini/workspace/rules/k8s-devops.md` for `Dockerfile`, Helm, K8s manifests, logging/metrics, or rollout config.
 - **Testing:** Read `~/.gemini/workspace/rules/testing-playwright.md` for `playwright.config.*`, `e2e/`, `*_test.*`, `*.test.*`, or `*.spec.*` files.
+- **Bug Memory & Regression Guard:** Read `~/.gemini/workspace/rules/pitfalls.md` and grep the project's `docs/known-bugs.md` (by target module) before fixing bugs or modifying existing modules.
 - **UI/UX & Frontend:** Read `~/.gemini/workspace/templates/ui-ux/design-guidelines.md` for `*.tsx`, `*.jsx`, `*.vue`, `*.css`, or UI layout/accessibility tasks.
 - **Git & Release:** Read `~/.gemini/workspace/rules/git-workflow.md` for commits, PR preparation, rebases, or release tags.
 
@@ -29,5 +30,5 @@
 
 ## 5. SPEC-FIRST & PRE-COMPLETION GATE (SELF-REVIEW + TEST)
 - **Clarify First:** If business logic, edge cases, or cross-service contracts are ambiguous, ask 2-4 crisp numbered questions before coding.
-- **Mandatory Self-Review:** Before reporting any feature or bug fix complete, audit your own `git diff` against 4 checks: (1) zero duplicate/dead logic, (2) data consistency, (3) strict `admin`/`user` authz & encryption of sensitive data, (4) backward compatibility.
+- **Mandatory Self-Review:** Before reporting any feature or bug fix complete, audit your own `git diff` against 5 checks: (1) zero duplicate/dead logic, (2) data consistency, (3) strict `admin`/`user` authz & encryption of sensitive data, (4) backward compatibility, (5) no violated `Do-Not-Break Invariant` in `docs/known-bugs.md` or `rules/pitfalls.md`.
 - **Mandatory Testing & Verification:** Every bug fix MUST include a regression test; every protected route MUST include negative tests (`403`/`404` for unauthorized `user`). Run or provide the exact verification command - never assume code works unverified.

@@ -10,8 +10,9 @@ Execute strictly in order. Do NOT edit any source code until Step 5 is approved.
 1. **Collect Evidence (Truncated):**
    - Inspect exact error messages, stack traces, or failing test output (pipe verbose logs through `tail -n 50` or `grep -E "ERROR|WARN|FAIL|Exception"`).
 
-2. **Lazy-Load Context Rules:**
-   - Read the matching language rule in `~/.gemini/workspace/rules/languages/`.
+2. **Lazy-Load Context Rules & Bug Memory:**
+   - Read the matching language rule in `~/.gemini/workspace/rules/languages/` and `~/.gemini/workspace/rules/pitfalls.md`.
+   - Grep the project's `docs/known-bugs.md` (if present) for similar symptoms or touched modules before hypothesizing.
    - Read `~/.gemini/workspace/rules/security-auth-data.md` if the bug touches auth, `admin`/`user` permissions, PII/encryption, or data inconsistency.
    - Read `~/.gemini/workspace/rules/database-sql.md` if the bug involves SQL queries, deadlocks, transactions, or migrations.
    - Read `~/.gemini/workspace/rules/k8s-devops.md` if the issue involves containers, probes, logs, or Kubernetes pods.
@@ -33,3 +34,7 @@ Execute strictly in order. Do NOT edit any source code until Step 5 is approved.
    - End strictly with:
      > [WAIT] Xac nhan ap dung ban sua toi thieu va viet regression test nay chu?
    - Wait for explicit approval before modifying files.
+
+6. **Post-Fix Bug Memory Recording (After Fix & Test Pass):**
+   - Append a concise entry (<= 8 lines, using `~/.gemini/workspace/templates/bug-memory/known-bugs-template.md`) to the project's `docs/known-bugs.md` (create it from template if missing) with `Module`, `Files`, `Root Cause`, `Fix & Test`, and `Do-Not-Break Invariant`.
+   - If the root cause is a reusable cross-project pattern (not project-specific business logic), also propose adding a compact `PIT-*` entry to `~/.gemini/workspace/rules/pitfalls.md`.

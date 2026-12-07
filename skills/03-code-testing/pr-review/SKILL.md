@@ -9,8 +9,9 @@ Use plain ASCII tags only (`[CRITICAL]`, `[WARN]`, `[NIT]`, `[BLOCKED]`, `[PASS]
 
 1. **Inspect Changes:** Run `git diff` (and `git diff --cached` if staged). Review ONLY changed/added lines and their immediate callers; never dump full unrelated files.
 
-2. **Lazy-Load Context Rules:**
-   - Read the matching language rule in `~/.gemini/workspace/rules/languages/`.
+2. **Lazy-Load Context Rules & Bug Memory:**
+   - Read the matching language rule in `~/.gemini/workspace/rules/languages/` and `~/.gemini/workspace/rules/pitfalls.md`.
+   - Grep the project's `docs/known-bugs.md` (if present) for every modified module/file to verify no recorded `Do-Not-Break Invariant` is broken.
    - Read `~/.gemini/workspace/rules/security-auth-data.md` if changes touch routes, auth, roles, user/admin handlers, PII, payments, or state mutations.
    - Read `~/.gemini/workspace/rules/database-sql.md` if SQL, ORM models, or migrations changed.
    - Read `~/.gemini/workspace/rules/testing-playwright.md` if unit or Playwright E2E/API tests changed.
@@ -29,8 +30,9 @@ Use plain ASCII tags only (`[CRITICAL]`, `[WARN]`, `[NIT]`, `[BLOCKED]`, `[PASS]
      - Missing `Idempotency-Key` on write/payment endpoints, cache updated before DB commit, N+1 queries, or unindexed lookups.
    - **Clean Code & Anti-Duplication:**
      - Duplicated helper/business logic already existing in the codebase, dead code, unused imports, or overlapping conditional branches.
-   - **Testing & Verification:**
-     - Bug fixes without a regression test, or new auth/protected endpoints lacking negative tests proving `user` gets `403`/`404` on `admin` or cross-user resources.
+   - **Testing, Regression & Bug Memory:**
+     - Bug fixes without a regression test or without recording a `BUG-*` guardrail in `docs/known-bugs.md`, or edits violating a recorded `Do-Not-Break Invariant` / `PIT-*` rule (`[CRITICAL]` if security/data invariant broken).
+     - New auth/protected endpoints lacking negative tests proving `user` gets `403`/`404` on `admin` or cross-user resources.
      - Flaky Playwright tests using `waitForTimeout()`, brittle XPath/CSS selectors, or shared mutable test state.
 
 4. **Output Format:**

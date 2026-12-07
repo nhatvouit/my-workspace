@@ -15,6 +15,7 @@
 - **Schema / Migration Safety:** [Zero-downtime expand-and-contract plan, concurrent index creation, reversible down script]
 - **Cache & Event Sync:** [Post-commit cache invalidation keys, outbox/idempotency impact, or "None"]
 - **Feature Flag / Rollout:** [Toggle key and kill-switch strategy, or "None"]
+- **Regression Guardrails (`docs/known-bugs.md` & `rules/pitfalls.md`):** [List matching `BUG-*` / `PIT-*` invariants for touched modules, or "None found"]
 
 ## 4. Risk Matrix & Mitigation
 | Risk / Failure Mode | Severity | Mitigation / Rollback Plan |

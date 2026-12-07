@@ -8,7 +8,7 @@ Script sync se tu dong tao lien ket `~/.gemini/workspace` tro den dung thu muc r
 
 ### Tai may nha (Full quyen Push/Pull)
 ```bash
-git clone git@github.com:VoNhatUit/my-workspace.git
+git clone git@github.com:nhatvouit/my-workspace.git
 cd my-workspace
 chmod +x sync.sh scripts/check-icons.py .githooks/* && ./sync.sh   # macOS/Linux
 # Hoac tren Windows PowerShell thuong (khong can Admin):
@@ -17,7 +17,7 @@ chmod +x sync.sh scripts/check-icons.py .githooks/* && ./sync.sh   # macOS/Linux
 
 ### Tai may cong ty (Read-only / Chi Pull)
 ```bash
-# Clone repo VoNhatUit/my-workspace bang HTTPS (dung Read-only Token neu repo Private)
+# Clone repo nhatvouit/my-workspace bang HTTPS (dung Read-only Token neu repo Private)
 cd my-workspace && ./sync.sh
 # Hoac tren Windows PowerShell thuong (khong can Admin, tu dong fallback HardLink/Junction/Copy):
 # powershell -NoProfile -ExecutionPolicy Bypass -File .\sync.ps1
@@ -30,9 +30,11 @@ git pull
 
 | Lenh | Nhom | Muc dich su dung |
 | :--- | :--- | :--- |
-| `/spec-first` | Spec & Nghiep vu | Phong van yeu cau, chot ma tran phan quyen `admin`/`user`, ke hoach ma hoa va Impact Analysis truoc khi code. |
-| `/pr-review` | Code & Testing | Kiem toan `git diff` truoc khi commit/PR (phan quyen, ma hoa, nhat quan data, chong duplicate, test am tinh, Playwright). |
-| `/root-cause` | Kien truc & Debug | Dieu tra su co theo 5 buoc dua tren chung cu va rule Lazy-Load, ngan doan mo va sua lan man. |
+| `/codebase-map` | Spec & Nghiep vu | Doc nhanh kien truc, workflow, auth boundaries va shared helpers cua du an co san vao `docs/codebase-map.md`. |
+| `/spec-first` | Spec & Nghiep vu | Phong van yeu cau, kiem tra bug cu, chot ma tran `admin`/`user`, ma hoa va Impact Analysis truoc khi code. |
+| `/ui-craft` | UI/UX & Frontend | Thiet ke va trien khai giao dien responsive, a11y, du 5 trang thai UI dua tren `design-guidelines.md` (khong duplicate component). |
+| `/pr-review` | Code & Testing | Kiem toan `git diff` truoc khi commit/PR (phan quyen, ma hoa, nhat quan data, chong duplicate, bug invariant, Playwright). |
+| `/root-cause` | Kien truc & Debug | Dieu tra su co theo 6 buoc dua tren chung cu, sua toi thieu, viet regression test va ghi nhan vao `docs/known-bugs.md`. |
 | `/handoff` | Bo nho phien | Luu trang thai, danh sach rule dang nap va tinh trang test vao `memory/active-context.md` (50%/70%). |
 | `/resume` | Bo nho phien | Khoi phuc ngu canh va tu dong nap lai dung cac file rule tu `memory/active-context.md`. |
 
@@ -46,6 +48,7 @@ git pull
 | `@rules/database-sql.md` | Tu dong / Tag | Toi uu SQL, index, transaction ngan va zero-downtime migration. |
 | `@rules/k8s-devops.md` | Tu dong / Tag | Multi-stage Dockerfile, K8s manifest, probe, debug pod, structured logging & feature flag rollout. |
 | `@rules/testing-playwright.md` | Tu dong / Tag | Unit Test chuan AAA, regression test, negative auth test va Playwright E2E/API sach. |
+| `@rules/pitfalls.md` | Tu dong / Tag | Bo nho loi dung chung xuyen du an (tang Global), chan tai dien cac pattern loi da biet. |
 | `@rules/git-workflow.md` | Tu dong / Tag | Conventional Commits, atomic commits, dat ten nhanh va checklist rebase/release an toan. |
 | `@rules/token-efficiency.md` | Tag thu cong | Ky thuat nang cao: Prompt Caching va toi uu context khi lam viec tren monorepo lon. |
 
@@ -56,6 +59,7 @@ git pull
 | `@templates/spec-kit/feature-spec.md` | Dac ta tinh nang, bang phan quyen `admin`/`user`, bang ma hoa du lieu va ke hoach test. |
 | `@templates/spec-kit/impact-analysis.md` | Danh gia pham vi anh huong, rui ro phan quyen/ma hoa/cache va ke hoach rollback. |
 | `@templates/spec-kit/adr-template.md` | Ghi nhan quyet dinh kien truc (Architecture Decision Record). |
+| `@templates/bug-memory/known-bugs-template.md` | Mau `docs/known-bugs.md` (tang Project) luu root cause, regression test va `Do-Not-Break Invariant`. |
 | `@templates/ui-ux/design-guidelines.md` | Quy chuan giao dien (tu dong Lazy-Load cho FE): layout, he mau, responsive va WCAG AA. |
 
 ## 5. Bao ve tu dong (`scripts/`, `.githooks/`, `.gitattributes`, `.geminiignore`)

@@ -15,8 +15,9 @@ Execute strictly in order. Do NOT write implementation code until Step 5 is appr
    - Read `~/.gemini/workspace/rules/testing-playwright.md` if the feature includes E2E/UI/API automation test flows.
    - Read `~/.gemini/workspace/templates/ui-ux/design-guidelines.md` if the feature modifies frontend screens or UI components.
 
-2. **Search Existing Codebase (Anti-Duplication):**
-   - Grep existing auth middlewares, encryption utilities, DTOs, and domain services before proposing new components so the spec reuses existing abstractions.
+2. **Search Existing Codebase & Bug Memory (Anti-Duplication & Anti-Regression):**
+   - Check `docs/codebase-map.md` (if present) and grep existing auth middlewares, encryption utilities, DTOs, and domain services before proposing new components so the spec reuses existing abstractions.
+   - Grep `docs/known-bugs.md` (by affected module/files) and check `~/.gemini/workspace/rules/pitfalls.md` so known `Do-Not-Break Invariants` are listed explicitly in `impact-analysis.md`.
 
 3. **Clarify Gaps (Max 4 Questions):**
    - Identify missing business rules, edge cases, `admin` vs. `user` permission boundaries, sensitive fields needing encryption/masking, or backward-compatibility risks.
