@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+WORKSPACE_DIR="$(git rev-parse --show-toplevel)"
+echo "[INFO] post-merge: Phat hien cap nhat tu git pull, dang dong bo lai workspace..."
+
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*)
+    if command -v powershell.exe >/dev/null 2>&1; then
+      WIN_SCRIPT="$(cygpath -w "$WORKSPACE_DIR/sync.ps1" 2>/dev/null || echo "$WORKSPACE_DIR/sync.ps1")"
+      if powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$WIN_SCRIPT"; then
+        echo "[OK] post-merge: Da dong bo workspace tren Windows."
+      else
+        echo "[WARN] post-merge: Khong the tu dong bo tren Windows." >&2
+        echo "[INFO] Hay chay thu cong: powershell -NoProfile -ExecutionPolicy Bypass -File .\\sync.ps1" >&2
+      fi
+    else
+      echo "[WARN] post-merge: Khong tim thay powershell.exe. Hay chay thu cong .\\sync.ps1." >&2
+    fi
+    ;;
+  *)
+    if [[ -x "$WORKSPACE_DIR/sync.sh" ]]; then
+      "$WORKSPACE_DIR/sync.sh"
+    elif [[ -f "$WORKSPACE_DIR/sync.sh" ]]; then
+      bash "$WORKSPACE_DIR/sync.sh"
+    else
+      echo "[WARN] post-merge: Khong tim thay sync.sh." >&2
+    fi
+    ;;
+esac

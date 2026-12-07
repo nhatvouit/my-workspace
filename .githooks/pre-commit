@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+WORKSPACE_DIR="$(git rev-parse --show-toplevel)"
+CHECKER_PY="$WORKSPACE_DIR/scripts/check-icons.py"
+
+echo "[INFO] pre-commit: Dang kiem tra icon/emoji trong cac file da stage..."
+
+run_perl_check() {
+  local found=0
+  while IFS= read -r -d '' file; do
+    local lines
+    lines="$(git show ":$file" 2>/dev/null | perl -MEncode=decode -e '
+      local $/;
+      my $raw = <STDIN>;
+      exit 0 if !defined($raw) || index($raw, "\0") >= 0;
+      my $text = eval { decode("UTF-8", $raw, Encode::FB_CROAK) };
+      exit 0 if $@;
+      my $ln = 0;
+      for my $line (split /\r?\n/, $text) {
+        $ln++;
+        print "$ln\n" if $line =~ /[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}\x{231A}-\x{23FF}\x{2B50}\x{2B55}\x{FE0F}\x{200D}]/;
+      }
+    ')"
+    if [[ -n "$lines" ]]; then
+      while IFS= read -r ln; do
+        echo "[ERROR] Phat hien icon/emoji: $file:$ln" >&2
+      done <<< "$lines"
+      found=1
+    fi
+  done < <(git diff --cached --name-only --diff-filter=ACMR -z)
+
+  if [[ "$found" -ne 0 ]]; then
+    echo "[BLOCKED] Da chan commit. Hay xoa icon/emoji, chay 'git add' lai roi commit." >&2
+    exit 1
+  fi
+}
+
+if command -v python3 >/dev/null 2>&1 && python3 --version >/dev/null 2>&1 && [[ -f "$CHECKER_PY" ]]; then
+  python3 "$CHECKER_PY" --staged
+elif command -v python >/dev/null 2>&1 && python --version >/dev/null 2>&1 && [[ -f "$CHECKER_PY" ]]; then
+  python "$CHECKER_PY" --staged
+elif command -v perl >/dev/null 2>&1; then
+  run_perl_check
+else
+  echo "[ERROR] Khong tim thay python3, python hoac perl de quet icon." >&2
+  echo "[BLOCKED] Cai dat Python hoac Perl (co san trong Git for Windows) roi thu lai." >&2
+  exit 1
+fi
+
+echo "[OK] pre-commit: Khong phat hien icon/emoji."

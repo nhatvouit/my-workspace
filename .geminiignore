@@ -1,0 +1,29 @@
+# Dependencies & Build outputs
+node_modules/
+vendor/
+target/
+dist/
+build/
+.next/
+__pycache__/
+*.pyc
+
+# Lockfiles & Minified assets
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+Cargo.lock
+go.sum
+*.min.js
+*.min.css
+*.map
+
+# Logs, Test Artifacts, Binaries & Local state
+*.log
+*.sqlite
+*.db
+coverage/
+playwright-report/
+test-results/
+blob-report/
+.git/

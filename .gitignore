@@ -1,0 +1,17 @@
+# Local session state (tranh xung dot git pull giua may nha va cong ty)
+memory/active-context.md
+memory/archive/*
+!memory/archive/.gitkeep
+
+# Nhap ca nhan tren may cong ty
+drafts.md
+*.local.md
+
+# Thu muc tam cua npx skills neu cai cuc bo
+.agents/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
